@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ParcelPilot — calculate courier rates, book doorstep pickups, track parcels and print shipping labels.">
+<title>ParcelPilot — Ship smarter</title>
+<link rel="stylesheet" href="style2.css">
+</head>
+<body>
+<header>
+  <div class="shell nav-wrap">
+    <a class="brand" href="#home" aria-label="ParcelPilot home"><span class="brand-mark">↗</span><span>parcel<em>Pilot</em></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav id="nav">
+      <a href="#calculator">Calculate rates</a>
+      <a href="#pickup">Book a pickup</a>
+      <a href="#label">Shipping label</a>
+      <a href="#track">Track parcel</a>
+      <a class="nav-cta" href="#pickup">Ship a parcel&nbsp; ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+<div class="shell">
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="eyebrow"><span class="dot"></span> Your doorstep shipping partner</div>
+    <h1>Every parcel has a <span>journey.</span><br>Make it easy.</h1>
+    <p>Compare shipping costs, schedule a doorstep pickup, and create a print-ready parcel label — all in one simple place.</p>
+    <div class="hero-actions"><a class="btn" href="#calculator">Calculate shipping&nbsp; ↗</a><a class="btn secondary" href="#pickup">Book doorstep pickup</a></div>
+    <div class="trust-row"><div class="avatars"><span>📦</span><span>🚚</span><span>✉️</span></div><div><strong>One smooth flow.</strong><br>Quote to pickup in minutes.</div></div>
+  </div>
+  <div class="hero-visual" aria-label="Illustration of a parcel in transit">
+    <div class="orbit"></div><div class="route-line"></div><div class="pin">⌖</div>
+    <div class="float-card fc-top">✦&nbsp; LIVE ESTIMATE<strong>From ₹49</strong><span class="mini">Clear, upfront pricing</span></div>
+    <div class="parcel-art"><div class="parcel-box"></div><div class="parcel-side"></div><div class="parcel-top"></div><div class="parcel-tape"></div></div>
+    <div class="float-card fc-bottom">✓&nbsp; PICKUP READY<strong>At your doorstep</strong><span class="mini">Choose a date that works</span></div>
+  </div>
+</section>
+
+<!-- 01 RATE CALCULATOR -->
+<section class="section" id="calculator">
+  <div class="section-head"><div><div class="kicker">01 / Shipping calculator</div><h2>Know your rate before you ship.</h2></div><p>Enter your parcel details for an instant estimate. Pincodes are verified through a live API and the price uses weight slabs plus the distance between the two places.</p></div>
+  <div class="workspace">
+    <div class="panel">
+      <div class="panel-title"><h3>Parcel shipment details</h3><span class="step">STEP 01</span></div>
+      <form id="rateForm" novalidate>
+        <div class="fields">
+          <div class="field"><label for="originPin">Pickup pincode</label><input id="originPin" inputmode="numeric" maxlength="6" placeholder="e.g. 144001" value="144001" required><span class="hint" id="originHint">6-digit Indian pincode</span></div>
+          <div class="field"><label for="destPin">Destination pincode</label><input id="destPin" inputmode="numeric" maxlength="6" placeholder="e.g. 400001" required><span class="hint" id="destHint">City is filled in automatically</span></div>
+          <div class="field"><label for="destCity">Destination city</label><input id="destCity" placeholder="e.g. Mumbai" required></div>
+          <div class="field"><label for="weight">Package weight</label><div class="input-unit"><input id="weight" type="number" min="1" step="any" value="500" required><select id="weightUnit" aria-label="Weight unit"><option value="g">Grams</option><option value="kg">Kg</option></select></div><span class="hint">Chargeable weight rounded up to the next 500 g slab</span></div>
+          <div class="field full"><label>Delivery speed</label><div class="segmented">
+            <div class="speed-option"><input type="radio" name="speed" id="surface" value="surface" checked><label for="surface"><b>🚚 Standard Surface</b><small>Economical · 3–7 business days</small></label></div>
+            <div class="speed-option"><input type="radio" name="speed" id="express" value="express"><label for="express"><b>✈️ Express Air</b><small>Faster · 1–3 business days</small></label></div>
+          </div></div>
+        </div>
+        <hr class="divider">
+        <button class="btn" type="submit" id="calcBtn">Calculate shipping rate&nbsp; ↗</button>
+        <span class="hint" style="margin-left:10px">Estimate only · no payment required</span>
+      </form>
+    </div>
+    <aside class="summary" aria-live="polite">
+      <div class="muted">YOUR SHIPPING ESTIMATE</div><h3>Simple, upfront pricing</h3>
+      <div class="price-label">Estimated delivery charge</div><div class="price" id="totalPrice">₹49.00</div><div class="muted" id="rateCaption">Enter your parcel details to update</div>
+      <div style="margin-top:17px">
+        <div class="summary-line"><span>Base charge</span><strong id="basePrice">₹40.00</strong></div>
+        <div class="summary-line"><span>Weight charge</span><strong id="weightPrice">₹9.00</strong></div>
+        <div class="summary-line"><span>Distance surcharge</span><strong id="distancePrice">₹0.00</strong></div>
+        <div class="summary-line"><span>Speed surcharge</span><strong id="speedPrice">₹0.00</strong></div>
+      </div>
+      <button class="btn lime" id="useQuote" type="button">Use this quote for pickup&nbsp; →</button>
+      <p class="notice">Illustrative rates for this frontend demo, not a live carrier quote. Actual rates depend on courier, route, taxes and volumetric weight.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- 02 PICKUP BOOKING -->
+<section class="section" id="pickup">
+  <div class="section-head"><div><div class="kicker">02 / Doorstep pickup</div><h2>Your parcel, picked up.</h2></div><p>Tell us where to collect the parcel and who will receive it. Every field is validated before the request is saved and a booking ID is created.</p></div>
+  <div class="pickup-layout">
+    <div class="panel">
+      <div class="panel-title"><h3>Pickup request</h3><span class="step">STEP 02</span></div>
+      <form id="pickupForm" novalidate>
+        <div class="fields">
+          <div class="field"><label for="senderName">Sender name</label><input id="senderName" autocomplete="name" placeholder="Full name" required></div>
+          <div class="field"><label for="senderPhone">Sender phone</label><input id="senderPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" required></div>
+          <div class="field full"><label for="senderAddress">Sender address</label><textarea id="senderAddress" autocomplete="street-address" placeholder="House / flat, street, landmark" required></textarea></div>
+          <div class="field"><label for="senderPin">Pickup pincode</label><input id="senderPin" inputmode="numeric" maxlength="6" placeholder="6-digit pincode" required><span class="hint" id="senderHint"></span></div>
+          <div class="field"><label for="pickupDate">Preferred pickup date</label><input id="pickupDate" type="date" required></div>
+          <div class="field"><label for="recipientName">Recipient name</label><input id="recipientName" placeholder="Person receiving parcel" required></div>
+          <div class="field"><label for="recipientPhone">Recipient contact</label><input id="recipientPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" required></div>
+          <div class="field full"><label for="recipientAddress">Recipient address</label><textarea id="recipientAddress" placeholder="Full delivery address" required></textarea></div>
+          <div class="field"><label for="recipientPin">Recipient pincode</label><input id="recipientPin" inputmode="numeric" maxlength="6" placeholder="6-digit pincode" required><span class="hint" id="recipientHint"></span></div>
+          <div class="field"><label for="pickupSlot">Preferred time slot</label><select id="pickupSlot" required><option value="9 AM – 12 PM">9 AM – 12 PM</option><option value="12 PM – 3 PM">12 PM – 3 PM</option><option value="3 PM – 6 PM">3 PM – 6 PM</option></select></div>
+          <div class="field"><label for="parcelType">Parcel type</label><select id="parcelType"><option>Documents</option><option>Clothes</option><option>Electronics</option><option>Other</option></select></div>
+          <div class="field"><label for="pickupNotes">Pickup notes <span style="font-weight:400;color:#89958c">(optional)</span></label><input id="pickupNotes" placeholder="Gate code, landmark, handling instructions"></div>
+          <div class="field full"><label style="display:flex;gap:9px;align-items:start;font-weight:550"><input id="confirmDetails" type="checkbox" style="width:auto;margin-top:3px"> I confirm the contact details and addresses are correct.</label></div>
+        </div>
+        <button class="btn" type="submit" style="margin-top:20px">Request doorstep pickup&nbsp; ↗</button>
+        <div class="success" id="pickupSuccess" role="status"></div>
+      </form>
+    </div>
+    <aside class="info-card">
+      <div class="kicker">Shipping, simplified</div><h3>More time for what matters.</h3><p>Everything you need to prepare a parcel, without the back-and-forth.</p>
+      <div class="info-list">
+        <div class="info-item"><div class="info-icon">₹</div><div><strong>Upfront rate estimate</strong><span>Know the estimated cost before requesting pickup.</span></div></div>
+        <div class="info-item"><div class="info-icon">⌂</div><div><strong>Doorstep collection</strong><span>Choose a date and preferred collection window.</span></div></div>
+        <div class="info-item"><div class="info-icon">▤</div><div><strong>Label ready to print</strong><span>Generate a clear address label for your package.</span></div></div>
+      </div>
+      <div class="demo-note">DEMO MODE<br><strong>Requests are saved in this browser only.</strong></div>
+    </aside>
+  </div>
+</section>
+
+<!-- 03 SHIPPING LABEL -->
+<section class="section" id="label">
+  <div class="section-head"><div><div class="kicker">03 / Shipping label</div><h2>Label it. Stick it. Send it.</h2></div><p>Your shipping label updates as you fill in the pickup form. Print it on paper, cut it out, and attach it securely to the parcel.</p></div>
+  <div class="label-layout">
+    <div class="panel no-print">
+      <div class="panel-title"><h3>Label tools</h3><span class="step">STEP 03</span></div>
+      <p style="color:var(--muted);font-size:13px;margin-top:0">The label preview uses the sender and recipient details above. You can also edit the reference number.</p>
+      <div class="field" style="margin:18px 0"><label for="reference">Shipment reference</label><input id="reference" placeholder="Auto-generated after pickup booking"></div>
+      <div class="field" style="margin:18px 0"><label for="labelWeight">Package weight (for label)</label><input id="labelWeight" value="500 g" placeholder="e.g. 500 g"></div>
+      <button class="btn" type="button" id="printLabel">Print shipping label&nbsp; ⤓</button>
+      <button class="btn secondary" type="button" id="downloadLabel" style="margin:10px 0 0;width:100%">Download label as text</button>
+      <p class="hint">For best results, print at 100% scale. This is a demo label and does not replace a carrier-issued shipping label.</p>
+    </div>
+    <div class="label-preview-wrap">
+      <div class="shipping-label" id="shippingLabel">
+        <div class="label-brand"><strong>↗ PARCELPILOT</strong><span id="labelService">STANDARD SURFACE</span></div>
+        <div class="label-code">SHIPMENT LABEL · <span id="labelRef">PP-DEMO-001</span></div>
+        <div class="label-route"><div><div class="code" id="labelFromPin">144001</div><small>ORIGIN PIN</small></div><div class="arrow">━━━━➜</div><div style="text-align:right"><div class="code" id="labelToPin">------</div><small>DESTINATION PIN</small></div></div>
+        <div class="label-section"><b>SHIP TO / RECIPIENT</b><strong id="labelRecipient">Recipient name</strong><br><span id="labelRecipientAddress">Recipient address will appear here</span><br><span id="labelRecipientPhone">Contact number</span></div>
+        <div class="label-section"><b>SHIP FROM / SENDER</b><strong id="labelSender">Sender name</strong><br><span id="labelSenderAddress">Sender address will appear here</span><br><span id="labelSenderPhone">Contact number</span></div>
+        <div class="label-bottom"><div class="barcode"></div><small><b id="labelWeightPreview">500 g</b><br>HANDLE WITH CARE</small></div>
+        <div class="label-foot">PARCELPILOT DEMO LABEL · Please verify all addresses before shipping.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 TRACKING -->
+<section class="section" id="track">
+  <div class="section-head"><div><div class="kicker">04 / Track parcel</div><h2>Follow the journey.</h2></div><p>Enter the booking ID you received after requesting a pickup. Status updates here are simulated for the demo.</p></div>
+  <div class="panel">
+    <div class="panel-title"><h3>Track a booking</h3><span class="step">STEP 04</span></div>
+    <div class="track-box">
+      <input id="trackingId" placeholder="e.g. PP123456" autocomplete="off" aria-label="Booking ID">
+      <button class="btn" type="button" id="trackBtn">Track parcel&nbsp; →</button>
+    </div>
+    <div class="track-result" id="trackResult"></div>
+  </div>
+</section>
+
+<!-- 05 HISTORY -->
+<section class="section" id="history">
+  <div class="section-head"><div><div class="kicker">05 / Recent activity</div><h2>Your shipping workspace.</h2></div><p>Quotes and pickup requests made in this browser are listed here for quick reference.</p></div>
+  <div class="panel"><div class="panel-title"><h3>Recent quotes &amp; bookings</h3><button class="btn secondary small" id="clearHistory" type="button">Clear history</button></div><div class="history-list" id="historyList"><div class="empty-state">Your quotes and pickup requests will appear here.</div></div></div>
+</section>
+
+</div>
+</main>
+
+<footer><div class="shell footer-inner"><div><div class="footer-brand">↗ parcelPilot</div><p>Made for smoother shipping journeys. Frontend demo project.</p></div><div class="footer-links"><a href="#calculator">Rate calculator</a><a href="#pickup">Doorstep pickup</a><a href="#label">Print label</a><a href="#track">Track parcel</a></div><p>© <span id="year"></span> ParcelPilot</p></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script2.js"></script>
+</body>
+</html>
